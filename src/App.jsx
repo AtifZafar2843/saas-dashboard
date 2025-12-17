@@ -1,35 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useAuth } from "./features/auth/authContext";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App = () => {
+  const { user, login, logout } = useAuth();
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="p-6">
+      <h1>Auth Test</h1>
 
-export default App
+      {user ? (
+        <>
+          <p>logged in as: {user.name}</p>
+          <p>role: {user.role}</p>
+          <button
+            className="bg-blue-500 text-white px-4 py-2 rounded active:scale-95"
+            onClick={() => logout()}
+          >
+            Logout
+          </button>
+        </>
+      ) : (
+        <button
+          className="bg-blue-500 text-white px-4 py-2 rounded active:scale-95"
+          onClick={() => login({
+            id: 1,
+            name: "Atif",
+            role: "admin",
+          })}
+        >
+          Login
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default App;
